@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wine quality | ANA 680</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f2ed;color:#36212e;font:16px/1.5 system-ui;margin:0}
+main{max-width:940px;margin:auto;padding:4vw}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid #d5c8c7;padding-bottom:24px}
+h1{font:normal clamp(36px,6vw,62px) Georgia;margin:5px 0}small{display:block;color:#725e66}
+b{font-size:12px;letter-spacing:2px;color:#873352}output{background:#541c36;color:white;padding:16px 28px;border-radius:12px;font:32px Georgia}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;background:white;border-radius:15px;padding:24px;margin:20px 0}
+input,button{width:100%;padding:10px;border:1px solid #cabfc2;border-radius:6px;font:inherit;margin:5px 0}
+button{background:#722246;color:white;cursor:pointer;align-self:center}a,[role=alert]{color:#862344}
+</style>
+<main><header><div><b>ANA 680 · WINE QUALITY</b><h1>Estimate a wine’s score</h1></div>
+<output aria-label="Predicted quality">{{ '%.2f'|format(score) if score is not none else '—' }} / 10</output></header>
+<p>Try the sample or enter your own measurements. Ranges reflect the training data. <a href="/">Reset sample</a></p>
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+<form method="post">
+{% for name, limits in bounds.items() %}<label>{{name if name=='pH' else name.capitalize()}}
+<input type="number" step="any" required name="{{name}}" min="{{limits[0]}}" max="{{limits[1]}}" value="{{values.get(name,'')}}">
+<small>{{limits[0]}} – {{limits[1]}} {{'mg/L' if 'dioxide' in name else '% vol' if name=='alcohol' else 'g/cm³' if name=='density' else '' if name=='pH' else 'g/L'}}</small></label>{% endfor %}
+<button>Estimate quality →</button></form>
+<small>Linear regression · Average absolute error on held-out wines was {{'%.2f'|format(metrics.MAE)}} points.
+<a href="https://doi.org/10.24432/C56S3T">UCI Wine Quality</a> · Cortez et al. (2009)</small></main></html>

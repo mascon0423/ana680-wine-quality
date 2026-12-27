@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ana680-wine-mascon0423
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    autoDeployTrigger: checksPass
+    healthCheckPath: /health

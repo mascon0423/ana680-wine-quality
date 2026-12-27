@@ -1,0 +1,14 @@
+name: Wine quality checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t wine .
+      - run: docker run --rm -v "$PWD/test_app.py:/wine/test_app.py:ro" wine python -m unittest
+      - run: |
+          docker run -d -p 8080:8080 wine
+          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://localhost:8080/health
