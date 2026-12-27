@@ -11,4 +11,4 @@ jobs:
       - run: docker run --rm -v "$PWD/test_app.py:/wine/test_app.py:ro" wine python -m unittest
       - run: |
           docker run -d -p 8080:8080 wine
-          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://localhost:8080/health
+          curl --retry 10 --retry-all-errors --retry-delay 2 -fsS http://localhost:8080/health
